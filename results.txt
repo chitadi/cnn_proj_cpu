@@ -1,0 +1,65 @@
+=========================================================
+Machine Learning Model Performance Evaluation Results
+=========================================================
+
+This document summarizes the architecture and performance metrics for two distinct machine learning models trained and evaluated on a specific dataset. The models evaluated are a Convolutional Neural Network (CNN) and a Linearized Logistic Regression model.
+
+---------------------------------------------------------
+1. Convolutional Neural Network (CNN) Evaluation
+---------------------------------------------------------
+
+Model Architecture:
+
+The Convolutional Neural Network employed a multi-layered architecture designed primarily for feature extraction and classification, from grid-like data such as images, each with dimensions of 3x32x32. The architecture specifics are as follows:
+
+Convolutional Layers: The core feature extraction component consisted of three sequential convolutional layers.
+    Layer 1: 16 filters
+    Layer 2: 32 filters
+    Layer 3: 32 filters
+
+    Kernel Dimensions: 3x3
+    Stride = 2
+    Padding = 1
+
+These layers apply learnable filters to the input data, progressively extracting hierarchical features. The increasing number of filters in the initial layers allows the network to capture a wider range of basic patterns, followed by more complex feature combinations. 
+
+Fully Connected Layers (FCL): Following the convolutional feature extraction stages, the data was flattened and passed through a sequence of three fully connected layers for classification:
+    Layer 1: 256 neurons
+    Layer 2: 128 neurons
+    Layer 3 (Output Layer): 10 neurons
+    These layers perform high-level reasoning based on the extracted features. The final layer with 10 neurons represents the 10-class classification problem (e.g., object classification of CIFAR-10). The output of this layer corresponds to the predicted probabilities or scores for each of the 10 classes.
+
+Training and Performance:
+
+Training Duration: The model was trained for a total of 70 epochs. An epoch represents one full pass through the entire training dataset.
+Training Accuracy: After 70 epochs, the model achieved a final training accuracy of 68.3287%. This metric reflects how well the model learned to classify the data it was trained on.
+Testing Accuracy: The model's performance was evaluated on a separate, unseen test dataset, yielding an accuracy of 60.098%. This is a crucial metric as it indicates the model's ability to generalize to new, previously unobserved data.
+
+Analysis:
+
+The difference between the training accuracy (68.33%) and the testing accuracy (60.10%) indicates strong generalization tendencies with a scope to improve the overall accuracy in both training and testing. The model performed noticeably better on the data it had already seen during training compared to new data. Potential strategies to potentially improve test accuracy could include regularization techniques (like L1/L2 regularization, dropout), data augmentation, acquiring more training data, using early stopping, or potentially simplifying the model architecture.
+
+---------------------------------------------------------
+2. Linearized Logistic Regression Evaluation
+---------------------------------------------------------
+
+Model Description:
+
+Logistic Regression is a fundamental linear model used for binary or multi-class classification tasks. The term "Linearized" implies that features were transformed or expanded to a 1D vector before being fed into the logistic regression classifier, although it can also simply refer to the standard model operating on the original features. It serves as a valuable baseline to compare against more complex models like the CNN.
+
+Training and Performance (Snapshot):
+The performance of the Linearized Logistic Regression model was reported after 30 epochs of its training:
+
+Epoch: 30
+Loss: 1.68752
+Test Accuracy: At Epoch 30, the model achieved a test accuracy of 39.78%.
+
+Analysis:
+
+At the 30-epoch mark, the Linearized Logistic Regression model demonstrated significantly lower test accuracy (39.78%) compared to the CNN's final test accuracy (60.098%). This performance difference highlights the potential limitations of a simpler linear model for this specific task, especially if the underlying data has complex, non-linear patterns or spatial hierarchies that the CNN architecture is better suited to capture. It's important to note that this is a snapshot at Epoch 30; the logistic regression model might have achieved better (or worse) performance if trained for more epochs. However, based on this data point, the CNN significantly outperforms this baseline model in terms of generalization accuracy.
+
+---------------------------------------------------------
+Summary
+---------------------------------------------------------
+
+The evaluation shows a clear performance advantage for the specified CNN architecture over the Linearized Logistic Regression model on this particular classification task. The CNN achieved a test accuracy of 60.098% after 70 epochs, whereas the Linearized Logistic Regression reached 39.78% test accuracy at the 30-epoch mark.The Linearized Logistic Regression serves as a useful baseline, confirming that the complexity of the CNN architecture provided tangible benefits for this problem.
